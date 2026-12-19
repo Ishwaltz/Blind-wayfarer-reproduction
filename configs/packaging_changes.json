@@ -1,0 +1,52 @@
+{
+  "removed_unused_staging_files": [
+    {
+      "source": "blind_wayfarer/analysis/gap_audit/verify_results.py",
+      "source_sha256": "9ff44d6aae9ab234ea4a764aa58c2f675646a94beb4805408555a93b9a590af9",
+      "destination": "src/verify_results.py",
+      "destination_sha256": "9ff44d6aae9ab234ea4a764aa58c2f675646a94beb4805408555a93b9a590af9",
+      "transformation": "path/name-only portability edits"
+    },
+    {
+      "source": "blind_wayfarer/analysis/gap_audit/tests.py",
+      "source_sha256": "f0f890f3d930b07f1e19ebbb3df7bdef657ee7b24bce2d3c69e5f81ad7f5d6b6",
+      "destination": "src/tests.py",
+      "destination_sha256": "f0f890f3d930b07f1e19ebbb3df7bdef657ee7b24bce2d3c69e5f81ad7f5d6b6",
+      "transformation": "path/name-only portability edits"
+    },
+    {
+      "source": "blind_wayfarer/analysis/gap_audit/local_examples.py",
+      "source_sha256": "b1cf9ea2c20ce506e9c45f6cd75e5a9132ad39456298955643dc9a5ed0d769fb",
+      "destination": "src/local_examples.py",
+      "destination_sha256": "b1cf9ea2c20ce506e9c45f6cd75e5a9132ad39456298955643dc9a5ed0d769fb",
+      "transformation": "path/name-only portability edits"
+    },
+    {
+      "source": "blind_wayfarer/analysis/gap_audit/inspect_geometry.py",
+      "source_sha256": "54eeeef2ba68a165f8e9d280574c3d31005d98da6d62b2586c049218480530f3",
+      "destination": "src/inspect_geometry.py",
+      "destination_sha256": "54eeeef2ba68a165f8e9d280574c3d31005d98da6d62b2586c049218480530f3",
+      "transformation": "path/name-only portability edits"
+    },
+    {
+      "source": "blind_wayfarer/analysis/gap_audit/report.py",
+      "source_sha256": "7c3a33e7c8180f0549fa7b88fca890de437854cc40c2d4025bcb6d554a1ec01c",
+      "destination": "src/report.py",
+      "destination_sha256": "7c3a33e7c8180f0549fa7b88fca890de437854cc40c2d4025bcb6d554a1ec01c",
+      "transformation": "path/name-only portability edits"
+    },
+    {
+      "source": "blind_wayfarer/analysis/gap_audit/timing.py",
+      "source_sha256": "47491f74d85de5ccbfc02c29d6391c631924cc2e559cfb2b30b1c829aee8c665",
+      "destination": "src/timing.py",
+      "destination_sha256": "47491f74d85de5ccbfc02c29d6391c631924cc2e559cfb2b30b1c829aee8c665",
+      "transformation": "path/name-only portability edits"
+    }
+  ],
+  "reconstructed_analyses": [
+    "reproduce_results.py",
+    "src/audit_inset.py"
+  ],
+  "original_workspace_modified": false,
+  "verification_replays": []
+}

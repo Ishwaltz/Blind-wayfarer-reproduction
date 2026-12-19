@@ -1,0 +1,5 @@
+run_id,rule
+frozen_geometry_e0016_t0_forest_pledge_h8100,Typical successful path
+frozen_geometry_e0075_t0_forest_pledge_h8100,Corner-eligible example
+frozen_geometry_e0409_t1_levy_walk_h8100,Typical successful path
+frozen_geometry_e0127_t1_levy_walk_h8100,Corner-eligible example

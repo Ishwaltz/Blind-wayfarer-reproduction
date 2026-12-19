@@ -1,0 +1,90 @@
+[
+  {
+    "item": "Table 1: Trees moved (main test)",
+    "matched": true,
+    "computed": [
+      967,
+      30,
+      3,
+      997,
+      80.78,
+      27.35
+    ],
+    "report": [
+      967,
+      30,
+      3,
+      997,
+      80.78,
+      27.35
+    ]
+  },
+  {
+    "item": "Table 1: Trees kept in place",
+    "matched": true,
+    "computed": [
+      966,
+      30,
+      4,
+      996,
+      80.88,
+      28.52
+    ],
+    "report": [
+      966,
+      30,
+      4,
+      996,
+      80.88,
+      28.52
+    ]
+  },
+  {
+    "item": "Horizon sensitivity",
+    "matched": true
+  },
+  {
+    "item": "L\u00e9vy walk",
+    "matched": true
+  },
+  {
+    "item": "Gap replays: corner",
+    "matched": true,
+    "computed": [
+      15,
+      441,
+      5.56,
+      -7.98,
+      17.66
+    ],
+    "report": [
+      15,
+      441,
+      5.56,
+      -7.98,
+      17.66
+    ]
+  },
+  {
+    "item": "Gap replays: non_corner",
+    "matched": true,
+    "computed": [
+      194,
+      5806,
+      -3.01,
+      -5.32,
+      -0.92
+    ],
+    "report": [
+      194,
+      5806,
+      -3.01,
+      -5.32,
+      -0.92
+    ]
+  },
+  {
+    "item": "Full-footprint possible overlap count",
+    "matched": true
+  }
+]

@@ -1,0 +1,8 @@
+[
+  "All 210 selected cases accounted for; no outcome-based case selection.",
+  "All original recorded continuations replayed exactly.",
+  "30 repeats per revalidated case; unique independent future-noise seeds.",
+  "Every branch pair has an identical saved starting pose and executed path counter.",
+  "Every continuation respects the 8100-iteration horizon; all access attempts respect the 250-iteration budget.",
+  "Saved trajectories match reported final travel; access cost is included in total remaining travel."
+]

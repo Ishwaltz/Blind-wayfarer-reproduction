@@ -1,0 +1,30 @@
+# Source audit and reproduction status
+
+Checkout: ecd1764bcbc4888c280a1c62b4cf1b4c4bb1ab62. Initial tracked worktree clean; pre-existing untracked venv/ preserved. No AGENTS.md found in repository/ancestor directories. No original seed manifest, experiment batch driver, maps, raw observations, or results tables in any of the three local commits. Public project page supplies illustrations, aggregate results and videos, not recoverable run-level artifacts. This is an independent replication, not recovery of the authors' experiments.
+
+## Directly available
+Two original controller classes: ForestPledgeAgent and LevyWalkAgent. Their decision methods, collision_check, motion, compass, and stochastic immobilization methods are executed unchanged. All other reported Pledge, Rand-Pledge, CV-Pledge, OO-Pledge, Levy-Pledge and reactive baselines are absent. README forest_Pledge/manual examples conflict with CLI: use --alg forest_pledge or levy_walk, and --manual True for manual operation.
+
+Original initialization: seed Python random and NumPy legacy global RNG with env_seed; generate a recursive Matplotlib map (NumPy draws); reseed both with noise_seed; instantiate RobotSimulation; Python random first draws the immobilization threshold, then tree positions with rejection sampling. SciPy levy.rvs uses the global NumPy RNG. Compass and movement noise also use NumPy. Controllers consume different random streams even with equal seeds. No random draws are added by the recorder.
+
+## Geometry and units
+Canvas 1000×1000 px, paper world 50×50 m, giving 0.05 m/px, consistent with 8×8 px rover = 0.4×0.4 m and tree radius 5 px = 0.25 m. Twenty trees = 80/hectare. Matplotlib axes occupy approximately x=127.5..897.5 and y=120..890: actual barrier geometry occupies only a 38.5 m square, with white canvas margins. Coordinate conversion uses the actual axes transform; exact black/(0,0,1)/(0,0,2) pixels are collision obstacles, while antialiased fringe colors are ignored by the source. Linewidth=5 points at 100 dpi; white start clearings overwrite parts of previously drawn barriers. sim.corners is the robot's corners, never obstacle corners. Tree centers are sampled over the canvas, rejecting walls, trees, and a 60×60 px start box.
+
+Start (500,750), heading 90° (negative image y), destination y<0. This means 37.5 m straight-line starting distance. Drawn destination text/line at y=20 is display only. No point goal is introduced.
+
+## Motion, sensing, collision
+Forward: 1 px; backward: try 3,2,1 px until endpoint accepted. Steering displacement noise N(0,0.2) in radians. Compass N(angle,1°) directly overwrites robot_angle every collision_check (it is not merely an observation). Waypoint turns ±2°, recovery turns ±30°, correction ±5°. Forward increments distance_traveled and dist_for_prob; backward only increments path_length. Rotations add no path length. collision_check tests one pixel ahead before drawing compass noise and records pre-action positions; some controller iterations contain multiple moves. The new passive log records every primitive endpoint and collision-check return, plus completed controller states, without extra collision_check calls.
+
+Wall collision tests selected corner/edge samples, with asymmetrical early breaks; it does not conservatively test the full square or swept volume. Tree collision approximates robot distance by half-height then checks front corners. These behaviors are preserved, including disagreements flagged by offline full-footprint validation.
+
+Immobilization uses 10 + Exp(mean 200 px), i.e. mean 10.5 m at the geometry-consistent scale. Comment says 2 m/200 px, inconsistent with footprint/world/tree scaling. Paper states Exp(0.5) m (normally rate 0.5 => mean 2 m). No silent correction is applied. Immobilization is a synthetic front collision after enough forward travel, not a persistent physical trap.
+
+## Evaluation wrapper
+Original agent.run checks y<0/lost_flag/stuck_flag but never invokes RobotSimulation.run, where the 90-second timeout, side/bottom exit, and >20000-px path cap live. Lost/stuck flags therefore are not set by autonomous source execution. Wrapper checks after each original controller iteration: destination first, side/bottom exit second, integer path>20000 third, iteration horizon last. Boundary exits count as successes for paper convention, adding max(0,int(y)) pixels to raw travel; successful-only path summaries exclude failures. Source path counter and raw executed translation are saved separately from adjustment. Path cap 20000 px = 1000 m. The primary budget is 8100 iterations, not a claim of exact equivalence to 90 seconds at tick(90). Rendering/clock scheduling can change the number of controller actions permitted by wall time. Half/double-budget and paced runs assess this mismatch.
+
+Exact pixel lookup acceleration only replaces grid-list membership search; original controller/motion/collision routines stay imported from simulator/. Tests compare recorder off/on and accelerated/original lookup for six seeds/algorithm cases, including exact trajectories, final RNG and controller state. Map generation is completed before workers begin; workers have process-local Python/NumPy RNGs and immutable per-layout image paths. Each run writes its own directory and atomic completion marker.
+
+## Experimental protocols
+Coupled public initialization preserves both original reseed stages and construction order. Trials can have different trees even with the same env_seed. Geometry hashes cover wall occupancy AND trees. Frozen geometry uses one separately declared tree seed per layout; after tree placement the original post-construction Python RNG state is restored. All four algorithm/trial runs share that complete geometry, while each trial retains its own noise seed. Neither protocol uses the authors' unknown seeds. The controller receives neither offline gaps nor map/oracle results.
+
+References: https://arxiv.org/html/2503.07492v1 ; https://sites.google.com/view/blind-wayfarer ; local simulator source at the recorded commit.

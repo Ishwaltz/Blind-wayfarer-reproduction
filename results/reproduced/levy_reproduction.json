@@ -1,0 +1,6 @@
+{
+  "trials": 1000,
+  "escapes": 334,
+  "timeouts": 666,
+  "mean_path_m": 67.15958083832335
+}

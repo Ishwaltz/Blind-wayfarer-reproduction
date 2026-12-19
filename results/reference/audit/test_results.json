@@ -1,0 +1,11 @@
+[
+  "nominal original-action approach/cross/exit certificate",
+  "near entrance behind intervening wall rejected",
+  "too-narrow passage rejected",
+  "hundreds of eligible rows plus one crossing yield one used episode",
+  "unresolved end is censored, not missed",
+  "leave opportunity without crossing yields one missed episode",
+  "square-tree overlap detected at rotated corner",
+  "obstacle inside footprint detected, not only perimeter",
+  "six recorder-off/on/original-lookup comparisons passed"
+]

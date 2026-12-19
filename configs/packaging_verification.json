@@ -1,0 +1,43 @@
+{
+  "python": "3.12.3",
+  "os": "Linux",
+  "cpu": "AMD Ryzen 7 7435HS",
+  "run_from_outside_repository": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "seconds": 0.4670801930005837
+    },
+    {
+      "command": [
+        "python",
+        "run_experiment.py",
+        "--quick"
+      ],
+      "returncode": 0,
+      "seconds": 0.9270124860013311
+    },
+    {
+      "command": [
+        "python",
+        "reproduce_results.py"
+      ],
+      "returncode": 0,
+      "seconds": 3.2424962340010097
+    },
+    {
+      "command": [
+        "python",
+        "tests/test_geometry.py"
+      ],
+      "returncode": 0,
+      "seconds": 7.518473709998943
+    }
+  ]
+}

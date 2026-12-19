@@ -1,0 +1,3 @@
+experiment,trials,arrivals,other_exits,timeouts,escapes,escape_rate_percent,mean_path_m,sd_path_m,possible_overlap_runs
+Trees moved (main test),1000,967,30,3,997,99.7,80.7825476429288,27.353579190062405,967
+Trees kept in place,1000,966,30,4,996,99.6,80.88142570281126,28.524369223058535,956

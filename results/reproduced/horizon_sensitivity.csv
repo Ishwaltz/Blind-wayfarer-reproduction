@@ -1,0 +1,7 @@
+algorithm,horizon,trials,escapes
+forest_pledge,4050,1000,995
+forest_pledge,8100,1000,996
+forest_pledge,16200,1000,997
+levy_walk,4050,1000,216
+levy_walk,8100,1000,333
+levy_walk,16200,1000,492

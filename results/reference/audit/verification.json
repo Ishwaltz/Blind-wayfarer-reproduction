@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "all 4000 primary run completion records present",
+    "500 layouts \u00d7 2 trials per method and protocol",
+    "complete frozen wall/tree geometry identical for all four paired runs per layout",
+    "unique physical gap and encounter keys have no duplicates",
+    "all encounter starts obey proximity and approach-length bounds",
+    "censored/ambiguous cases kept separate",
+    "24 stratified movement logs sum to the original path counter",
+    "16 doubled-horizon runs reproduce primary logs exactly through the shared prefix",
+    "32 stratified recorded opportunity certificates recomputed from stored geometry and pose",
+    "16 saved-state replay cases exact; 48 original/alternative stochastic comparisons recorded",
+    "all original tracked project files unchanged"
+  ],
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.17.0-35-generic-x86_64-with-glibc2.39",
+  "primary_runs": 4000,
+  "all_batch_runs": 6000,
+  "method_note": "Conservative certificates and discrepancy flags; not exhaustive physical reachability."
+}

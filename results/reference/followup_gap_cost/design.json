@@ -1,0 +1,23 @@
+{
+  "question": "Does trying a previously missed nearby gap reduce subsequent travel under the public Forest-Pledge simulator?",
+  "selection": "Every frozen-geometry, primary-radius, first-resolved missed Forest-Pledge run/gap record from the completed audit; sorted by run_id,start_row,gap_id",
+  "expected_cases": 210,
+  "expected_corner_cases": 15,
+  "expected_non_corner_cases": 195,
+  "radius_px": 16,
+  "repeats_per_case": 30,
+  "future_noise": "Fresh independent Python/NumPy seeds in each arm; original recorded continuation replayed separately as an exact validation, not included in fresh-noise averages",
+  "seed_mapping": "base=13000000 + case_index*1000 + repeat*2; normal seed=base; gap-attempt seed=base+1",
+  "intervention": "Recheck certificate at next completed controller iteration; approach saved entrance region and cross to saved exit using original waypoint turns, forward moves and collision/compass calls; resume original controller state. Abort attempt on sensed collision before forward move, physical-sweep discrepancy, or action budget.",
+  "maximum_intervention_iterations": 250,
+  "horizon_iterations": 8100,
+  "all_costs_included": true,
+  "primary_analysis": "All randomized branch pairs at revalidated cases, including aborted access; outcomes reported separately. Path differences restricted to both-success pairs, explicitly conditional.",
+  "practical_path_tolerance_m": 1.0,
+  "case_classification": "At least 27/30 both-success pairs required for a stable case mean; mean difference below -1m helpful, above +1m harmful, otherwise similar; fewer qualifying pairs marked uncertain",
+  "uncertainty": "2000 whole-layout bootstrap resamples retaining all cases and repeats; paired-arm success changes always reported",
+  "secondary_checks": ["completed physically valid access only, labeled selected subset", "equal weighting per layout", "case averages and Monte Carlo intervals", "goal-angle strata"],
+  "offline_oracle": true,
+  "baseline_controller_changes": false,
+  "local_only": true
+}

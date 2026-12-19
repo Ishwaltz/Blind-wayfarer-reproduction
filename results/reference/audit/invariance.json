@@ -1,0 +1,80 @@
+[
+  {
+    "task": [
+      0,
+      0,
+      "forest_pledge",
+      "coupled_public_init",
+      600
+    ],
+    "recorder_rng_trajectory_decisions": "identical",
+    "lookup_acceleration": "identical",
+    "movement_sum": "matches",
+    "seconds_fast": 0.07747641000059957
+  },
+  {
+    "task": [
+      2,
+      0,
+      "forest_pledge",
+      "coupled_public_init",
+      600
+    ],
+    "recorder_rng_trajectory_decisions": "identical",
+    "lookup_acceleration": "identical",
+    "movement_sum": "matches",
+    "seconds_fast": 0.0460008989994094
+  },
+  {
+    "task": [
+      11,
+      0,
+      "forest_pledge",
+      "coupled_public_init",
+      600
+    ],
+    "recorder_rng_trajectory_decisions": "identical",
+    "lookup_acceleration": "identical",
+    "movement_sum": "matches",
+    "seconds_fast": 0.08317399899897282
+  },
+  {
+    "task": [
+      0,
+      0,
+      "levy_walk",
+      "coupled_public_init",
+      600
+    ],
+    "recorder_rng_trajectory_decisions": "identical",
+    "lookup_acceleration": "identical",
+    "movement_sum": "matches",
+    "seconds_fast": 0.038562345998798264
+  },
+  {
+    "task": [
+      2,
+      0,
+      "levy_walk",
+      "coupled_public_init",
+      600
+    ],
+    "recorder_rng_trajectory_decisions": "identical",
+    "lookup_acceleration": "identical",
+    "movement_sum": "matches",
+    "seconds_fast": 0.02897742699860828
+  },
+  {
+    "task": [
+      11,
+      0,
+      "levy_walk",
+      "coupled_public_init",
+      600
+    ],
+    "recorder_rng_trajectory_decisions": "identical",
+    "lookup_acceleration": "identical",
+    "movement_sum": "matches",
+    "seconds_fast": 0.020649203999710153
+  }
+]
